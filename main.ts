@@ -1,6 +1,6 @@
 // ops-news-image-01 — "The Sunday World", Sunday 6 December 2026.
 // Pure Node (no dependencies). Renders one 1024x1024 PNG newspaper front
-// page to output/entry.png. News is embedded below (researched 6 Dec 2026
+// page to $MAKEFUN_OUTPUT_DIR/entry.png (or /output/entry.png). News is embedded below (researched 6 Dec 2026
 // from live reporting; each story names its source and its true date).
 // Deterministic: no clock, no randomness, no network.
 import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
@@ -366,8 +366,31 @@ const ref = "More: make.fun/r/0ene8b3q";
 drawText("small", W - M - textWidth("small", ref), 992, ref, RED);
 drawText("small", M, 1008, "THE SUNDAY WORLD — one page, six stories, all sourced.", MUTED);
 
-mkdirSync(join(ROOT, "output"), { recursive: true });
+// ---- output ----
+// Harness contract: the program must write exactly one PNG to
+// $MAKEFUN_OUTPUT_DIR/entry.png (or /output/entry.png when the env var is
+// unset). In the sandbox the repo is mounted read-only, so writing into
+// the repo (the old behaviour) throws and the run exits 1. Try the env
+// var first, then /output, and only fall back to the repo-local output/
+// dir when neither of those can be created/written (local dev).
+function resolveOutDir(): string {
+  const envDir = process.env.MAKEFUN_OUTPUT_DIR;
+  if (envDir) {
+    mkdirSync(envDir, { recursive: true });
+    return envDir;
+  }
+  try {
+    mkdirSync("/output", { recursive: true });
+    return "/output";
+  } catch {
+    const local = join(ROOT, "output");
+    mkdirSync(local, { recursive: true });
+    return local;
+  }
+}
+const outDir = resolveOutDir();
 const png = encodePNG();
-writeFileSync(join(ROOT, "output", "entry.png"), png);
+const outPath = join(outDir, "entry.png");
+writeFileSync(outPath, png);
 const sha = createHash("sha256").update(png).digest("hex");
-console.log(`wrote output/entry.png ${W}x${H} ${png.length} bytes sha256=${sha}`);
+console.log(`wrote ${outPath} ${W}x${H} ${png.length} bytes sha256=${sha}`);
