@@ -185,24 +185,24 @@ function sceneMine(x: number, y: number, w: number, h: number): void {
 function sceneFortHood(x: number, y: number, w: number, h: number): void {
   rect(x, y, w, h, [222, 228, 232]);
   // flag
-  vline(x + 18, y + 8, h - 16, INK, 2);
-  rect(x + 20, y + 8, 44, 12, RED);
-  rect(x + 20, y + 20, 44, 12, [248, 244, 236]);
-  rect(x + 20, y + 8, 18, 12, BLUE);
-  // courthouse: pediment + columns
-  const bx = x + Math.round(w * 0.42), by = y + h - 12;
-  tri(bx - 62, by - 62, bx, by - 92, bx + 62, by - 62, [90, 96, 104]);
-  rect(bx - 62, by - 62, 124, 50, [176, 180, 184]);
-  for (let i = -2; i <= 2; i++) rect(bx + i * 24 - 4, by - 56, 8, 44, [248, 244, 236]);
-  rect(bx - 68, by - 12, 136, 12, [60, 64, 70]);
+  vline(x + 14, y + 6, 22, INK, 2);
+  rect(x + 16, y + 6, 30, 8, RED);
+  rect(x + 16, y + 14, 30, 8, [248, 244, 236]);
+  rect(x + 16, y + 6, 12, 8, BLUE);
+  // courthouse: pediment + columns, scaled to fit h
+  const bx = x + Math.round(w * 0.42), by = y + h - 4;
+  tri(bx - 44, by - 26, bx, by - 40, bx + 44, by - 26, [90, 96, 104]);
+  rect(bx - 44, by - 26, 88, 22, [176, 180, 184]);
+  for (let i = -1; i <= 1; i++) rect(bx + i * 26 - 4, by - 22, 8, 18, [248, 244, 236]);
+  rect(bx - 48, by - 4, 96, 4, [60, 64, 70]);
 }
 function sceneHormuz(x: number, y: number, w: number, h: number): void {
   rect(x, y, w, Math.round(h * 0.55), [214, 228, 236]);
   circle(x + w - 46, y + 26, 18, [232, 196, 110]);
   rect(x, y + Math.round(h * 0.55), w, h - Math.round(h * 0.55), [58, 102, 138]);
-  // waves
-  for (let i = 0; i < 4; i++) {
-    const wy = y + Math.round(h * 0.60) + i * 12;
+  // waves (fit inside the box)
+  for (let i = 0; i < 3; i++) {
+    const wy = y + Math.round(h * 0.62) + i * 7;
     for (let xx = x + 6; xx < x + w - 6; xx += 24) hline(xx, wy, 14, [190, 214, 226], 2);
   }
   // jet silhouette
@@ -219,15 +219,15 @@ function sceneHormuz(x: number, y: number, w: number, h: number): void {
 }
 function sceneWaltz(x: number, y: number, w: number, h: number): void {
   rect(x, y, w, h, [226, 230, 234]);
-  const bx = x + Math.round(w / 2), by = y + h - 6;
-  tri(bx - 52, by - 40, bx, by - 62, bx + 52, by - 40, [90, 96, 104]);
-  rect(bx - 52, by - 40, 104, 34, [200, 202, 204]);
-  for (let i = -1; i <= 1; i++) rect(bx + i * 30 - 4, by - 36, 8, 30, [248, 244, 236]);
-  // podium + seal
-  rect(bx - 26, by - 74, 52, 14, [30, 58, 95]);
-  circle(bx, by - 62, 7, [232, 196, 110]);
-  vline(bx - 34, by - 74, 14, INK, 2);
-  vline(bx + 34, by - 74, 14, INK, 2);
+  const bx = x + Math.round(w / 2), by = y + h - 4;
+  // small flag above the building, fits inside h
+  vline(bx, y + 4, 8, INK, 2);
+  rect(bx + 2, y + 4, 16, 5, RED);
+  rect(bx + 2, y + 9, 16, 5, [248, 244, 236]);
+  tri(bx - 44, by - 22, bx, by - 34, bx + 44, by - 22, [90, 96, 104]);
+  rect(bx - 44, by - 22, 88, 18, [200, 202, 204]);
+  for (let i = -1; i <= 1; i++) rect(bx + i * 26 - 4, by - 18, 8, 14, [248, 244, 236]);
+  rect(bx - 48, by - 4, 96, 4, [60, 64, 70]);
 }
 function sceneTunnel(x: number, y: number, w: number, h: number): void {
   rect(x, y, w, h, [200, 200, 196]);
@@ -243,9 +243,9 @@ function sceneTunnel(x: number, y: number, w: number, h: number): void {
   }
   rect(x, y + h - 14, w, 14, [90, 90, 88]);
   for (let i = 0; i < 5; i++) hline(x + 12 + i * 52, y + h - 8, 26, [240, 220, 80], 2);
-  // flame
-  tri(cx - 16, y + h - 16, cx, y + h - 52, cx + 16, y + h - 16, [220, 110, 30]);
-  tri(cx - 8, y + h - 16, cx, y + h - 38, cx + 8, y + h - 16, [240, 190, 60]);
+  // flame (fits inside h)
+  tri(cx - 16, y + h - 16, cx, y + h - 44, cx + 16, y + h - 16, [220, 110, 30]);
+  tri(cx - 8, y + h - 16, cx, y + h - 32, cx + 8, y + h - 16, [240, 190, 60]);
   // smoke
   circle(cx - 26, y + 16, 10, [120, 120, 118]);
   circle(cx - 8, y + 10, 12, [140, 140, 138]);
@@ -282,7 +282,7 @@ hline(M, 112, W - 2 * M, INK, 4);
 hline(M, 120, W - 2 * M, INK, 1);
 // date bar
 drawText("kick", M, 140, "SUNDAY 6 DECEMBER 2026", RED);
-const rightBar = "SIX STORIES  •  ONE PAGE";
+const rightBar = "SIX STORIES - ONE PAGE";
 drawText("kick", W - M - textWidth("kick", rightBar), 140, rightBar, INK);
 hline(M, 150, W - 2 * M, INK, 1);
 
@@ -310,28 +310,28 @@ const midY = 504;
 const midW = 458;
 function midCard(x: number, scene: (x: number, y: number, w: number, h: number) => void,
   kicker: string, head: string, body: string, src: string): void {
-  scene(x, midY, midW, 56);
-  drawText("kick", x, midY + 74, kicker, RED);
+  scene(x, midY, midW, 48);
+  drawText("kick", x, midY + 66, kicker, RED);
   const headLines = wrap("head2", head, midW).length;
-  const bodyTop = drawPara("head2", x, midY + 86, midW, head, INK, 25);
-  const bodyEnd = drawPara("body", x, bodyTop + 6, midW, body, INK, 20);
-  drawText("small", x, bodyEnd + 10, src, MUTED);
+  const bodyTop = drawPara("head2", x, midY + 78, midW, head, INK, 25);
+  const bodyEnd = drawPara("body", x, bodyTop + 6, midW, body, INK, 18);
+  drawText("small", x, bodyEnd + 8, src, MUTED);
   void headLines;
 }
 midCard(M, sceneFortHood, "FORT HOOD, TEXAS",
   "Top court clears firing-squad execution",
-  "The Supreme Court refused on Friday to halt Nidal Hasan's execution for the 2009 Fort Hood killings. The firing squad was set for Saturday 1 p.m. CT — the first US military execution since 1961.",
+  "The Supreme Court refused on Friday to halt Nidal Hasan's execution for the 2009 Fort Hood killings. The firing squad was set for Saturday 1 p.m. CT — the first since 1961.",
   "Reuters, NY Post  —  4–5 Dec 2026");
 midCard(W - M - midW, sceneHormuz, "STRAIT OF HORMUZ",
   "US jet down near Hormuz; pilot rescued",
-  "A US Air Force F-16 went down near the strait on Friday and its pilot was rescued by an unmanned boat, US Central Command said. Iran said three more tankers had hit mines in the waterway.",
+  "A US Air Force F-16 went down near the strait on Friday; its pilot was rescued by an unmanned boat, US Central Command said. Iran said three more tankers had hit mines.",
   "US Central Command, Reuters  —  4–5 Dec 2026");
-vline(512, midY, 200, RULE, 1);
+vline(512, midY, 216, RULE, 1);
 
-hline(M, 716, W - 2 * M, INK, 3);
+hline(M, 724, W - 2 * M, INK, 3);
 
 // ---- BOTTOM ROW ----
-const botY = 734;
+const botY = 736;
 const cardW = 300;
 const cards = [
   { x: M, kicker: "WASHINGTON", scene: sceneWaltz,
@@ -344,27 +344,27 @@ const cards = [
     src: "Chinese state media  —  5 Dec 2026" },
   { x: M + 656, kicker: "PAPUA, INDONESIA", scene: scenePapua,
     head: "62 killed in Papua riots, police say",
-    body: "At least 62 people died and 69 were hurt in riots across Papua, police said on Friday. More than 11,000 people were evacuated.",
+    body: "At least 62 people died and 69 were hurt in riots across Papua, police said. More than 11,000 were evacuated.",
     src: "Indonesian National Police, Reuters  —  4 Dec 2026" },
 ];
 for (const c of cards) {
   c.scene(c.x, botY, cardW, 48);
   drawText("kick", c.x, botY + 66, c.kicker, RED);
   const headTop = drawPara("head2", c.x, botY + 78, cardW, c.head, INK, 24);
-  const bodyEnd = drawPara("body", c.x, headTop + 6, cardW, c.body, INK, 20);
-  drawText("small", c.x, bodyEnd + 10, c.src, MUTED);
+  const bodyEnd = drawPara("body14", c.x, headTop + 6, cardW, c.body, INK, 18);
+  drawText("small", c.x, bodyEnd + 8, c.src, MUTED);
 }
 vline(M + 314, botY, 214, RULE, 1);
 vline(M + 642, botY, 214, RULE, 1);
 
 // ---- FOOTER ----
-hline(M, 966, W - 2 * M, INK, 1);
-drawText("small", M, 986,
+hline(M, 974, W - 2 * M, INK, 1);
+drawText("small", M, 992,
   "Sunday 6 December 2026 edition — stories as reported 4–5 Dec 2026. Sources on each story.",
   MUTED);
 const ref = "More: make.fun/r/0ene8b3q";
-drawText("small", W - M - textWidth("small", ref), 986, ref, RED);
-drawText("small", M, 1004, "THE SUNDAY WORLD — one page, six stories, all sourced.", MUTED);
+drawText("small", W - M - textWidth("small", ref), 992, ref, RED);
+drawText("small", M, 1008, "THE SUNDAY WORLD — one page, six stories, all sourced.", MUTED);
 
 mkdirSync(join(ROOT, "output"), { recursive: true });
 const png = encodePNG();

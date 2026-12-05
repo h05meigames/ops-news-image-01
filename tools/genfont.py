@@ -22,6 +22,7 @@ FONTS = {
     "head":  ("/usr/share/fonts/truetype/noto/NotoSans-Bold.ttf", 27),
     "head2": ("/usr/share/fonts/truetype/noto/NotoSans-Bold.ttf", 21),
     "body":  ("/usr/share/fonts/truetype/noto/NotoSans-Regular.ttf", 16),
+    "body14": ("/usr/share/fonts/truetype/noto/NotoSans-Regular.ttf", 14),
     "small": ("/usr/share/fonts/truetype/noto/NotoSans-Regular.ttf", 12),
     "kick":  ("/usr/share/fonts/truetype/noto/NotoSans-Bold.ttf", 13),
 }
